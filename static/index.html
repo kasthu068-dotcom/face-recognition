@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f8ff">
+  <title>Face Recognition System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Face Recognition System home"><span class="brand-mark" aria-hidden="true">A</span><span>Face Recognition <span class="brand-light">System</span></span></a>
+    <div class="topbar-right"><span class="live-dot" aria-hidden="true"></span><span id="systemState">Connecting</span><span class="topbar-divider"></span><time id="clock"></time></div>
+  </header>
+  <main class="page-shell">
+    <section class="intro"><div><p class="eyebrow">DATASET-BASED · REAL-TIME</p><h1>Face Recognition System</h1><p class="subtitle">Click the button below to scan your face.</p></div><div class="today-pill"><span class="calendar-icon" aria-hidden="true">▦</span><span id="todayDate"></span></div></section>
+    <section class="dashboard-grid">
+      <article class="card camera-card">
+        <div class="card-heading"><div><p class="eyebrow">IDENTITY CHECK</p><h2>Webcam preview</h2></div><span class="camera-tag"><span class="live-dot"></span> CAMERA</span></div>
+        <div class="camera-view" id="cameraView"><video id="video" autoplay playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder"><span class="camera-symbol" aria-hidden="true">⌁</span><strong>Camera is off</strong><span>Click SCAN FACE to activate the camera</span></div><div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="camera-live" id="cameraLive" hidden><span class="live-dot"></span> LIVE</span></div>
+        <div class="camera-actions"><button class="button button-primary" id="scanButton" type="button"><span aria-hidden="true">⌕</span> SCAN FACE</button></div>
+        <p class="camera-note">Use a well-lit space and keep only one face in view.</p>
+      </article>
+      <article class="card result-card" aria-live="polite">
+        <div class="card-heading"><div><p class="eyebrow">CHECK-IN RESULT</p><h2>Recognition status</h2></div><span class="status-badge status-idle" id="statusBadge">READY</span></div>
+        <div class="result-content" id="resultContent"><div class="result-icon icon-idle" id="resultIcon" aria-hidden="true"><span>•</span></div><h3 id="resultTitle">Ready when you are</h3><p class="result-copy" id="resultMessage">Position yourself in the camera frame, then scan your face.</p></div>
+        <div class="student-details" id="studentDetails" hidden><div class="detail-heading"><span class="detail-avatar" aria-hidden="true">S</span><div><span class="detail-label">VERIFIED STUDENT</span><strong id="studentName"></strong></div></div><div class="detail-grid"><div><span class="detail-label">ROLL NUMBER</span><strong id="studentRoll"></strong></div><div><span class="detail-label">DEPARTMENT</span><strong id="studentDepartment"></strong></div></div></div>
+        <div class="attendance-state" id="attendanceState"><span class="attendance-check" aria-hidden="true">✓</span><div><strong id="attendanceTitle">Attendance not marked</strong><span id="attendanceMessage">A verified match is required to check in.</span></div></div>
+        <button class="button button-secondary retry-button" id="retryButton" type="button" hidden>Scan again</button>
+      </article>
+    </section>
+    <section class="card summary-card"><div class="summary-heading"><div><p class="eyebrow">LIVE OVERVIEW</p><h2>Today’s attendance</h2></div><button class="refresh-button" id="refreshButton" type="button" aria-label="Refresh attendance">↻</button></div><div class="stats-grid"><div class="stat-box"><span class="stat-label">ENROLLED</span><strong id="totalStudents">—</strong><span class="stat-foot">students</span></div><div class="stat-box stat-present"><span class="stat-label">PRESENT</span><strong id="presentStudents">—</strong><span class="stat-foot">checked in today</span></div><div class="stat-box"><span class="stat-label">NOT CHECKED IN</span><strong id="absentStudents">—</strong><span class="stat-foot">students</span></div></div><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ROLL NUMBER</th><th>DEPARTMENT</th><th>TIME</th><th>STATUS</th></tr></thead><tbody id="attendanceRows"><tr><td class="empty-table" colspan="5">No check-ins recorded yet today.</td></tr></tbody></table></div></section>
+    <footer>Biometric reference data stays on this device. Use only with informed consent and your institution’s privacy policy.</footer>
+  </main>
+</body>
+</html>
